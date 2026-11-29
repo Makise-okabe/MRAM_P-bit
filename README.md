@@ -21,7 +21,7 @@ Research direction locked. DEV02 execution protocol pending freeze. Do not launc
 ## Current priorities
 
 1. Obtain compatible measured p-bit response data and publication permission (5 Dec initial checkpoint; 15 Dec fallback decision).
-2. DEV02-P1: bounded archived N=100 parity, runtime/storage benchmark and existing-seed split-half diagnostic; finalize the prospective statistical registry before scientific runs.
+2. DEV02-P0/P1 complete; prepare the prospective statistical registry and runner specification before scientific runs.
 3. Write thesis methods and completed ideal/device-assumption/hardware results.
 
 The proposed DEV02 roster is FP4/5/6, INT4/5/6 and FP64. Physical conditions, bank allocation, workload cap and final statistical registry remain pending. No measured-device result or confirmed final precision recommendation yet.
@@ -39,6 +39,7 @@ The proposed DEV02 roster is FP4/5/6, INT4/5/6 and FP64. Physical conditions, ba
 | [PRED01](results/pred01_20261129/RESULTS.md) | Closed; negative held-out predictor result |
 | [BFP01](docs/FYP_BFP01_ARCHITECTURE_AUDIT_20261129.md) | Closed; no additional architecture arm |
 | [DEV02-P0](results/dev02_p0_20261129/RESULTS.md) | Joint-response solver tiny-fixture verification PASS |
+| [DEV02-P1](results/dev02_p1_20261129/RESULTS.md) | 19/19 archived N=100 engineering replays pass; offline split-half and resource audit complete |
 
 DEV01 is permanently closed. No new PDK, Spectre, predictor or architecture campaign authorized. Historical Sky130 results must not be numerically mixed with HW01 Nangate45. The memory estimate is analytical, not a characterized macro.
 
