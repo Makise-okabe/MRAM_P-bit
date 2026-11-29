@@ -1,4 +1,4 @@
-# Current FYP plan — 29 November 2026 (SGT)
+# Current FYP plan — 30 November 2026 (SGT)
 
 **Read this first. Research direction locked; DEV02 experimental protocol not yet frozen.**
 This is the operational roadmap, not a replacement for historical frozen protocols or an authorization to launch the main experiment. Updates to this page should reflect decisions, not invent new research directions.
@@ -22,8 +22,8 @@ No presumed FP superiority, masking, amplification or shifted precision threshol
 
 | Stream | Next action | Exit gate |
 |---|---|---|
-| DEV02 physical input | Student sends CA2 follow-up/data request to Prof Fong; confirm access and permission | Compatible per-device responses/parameters, provenance and model validation, or defensible fallback |
-| DEV02 implementation and protocol | P0/P1 complete; prepare final statistical registry, empirical-bank assignment and runner/storage specification | Exact pre-outcome freeze after physical input validation |
+| DEV02 physical input | Route C first: Lei published wafer-level statistics; Yang supplementary evidence cross-check; clarify within-die and dependence assumptions. Unpublished-data request optional. | Documented source, compatible voltage/probability mapping and defensible model with explicit limits |
+| DEV02 implementation and protocol | P0/P1 complete; prepare final statistical registry, device-bank assignment and runner/storage specification | Exact pre-outcome freeze after physical input validation |
 | Thesis writing | Draft methods and ideal-results chapters from archived evidence, including negative results | Accurate claims, clear provenance and figures |
 
 P1 is complete ([results](../results/dev02_p1_20261129/RESULTS.md), commit `f3c3dde`): 19/19 full-output N=100 archived replays, 144 archived graph pairs checked, 16/16 split-half full means matched within 1e-8 pp. Four-regime ceiling implies 211968 remaining trajectories if 46080 ideal records are reusable, estimated 8.92 CPU hours and 161.76 MiB standalone gzip output. Estimates are preliminary: only graph 000 and replicate 0 per family, no FP4/INT4 or measured joint-response timing, excluding setup/queue/analysis/orchestration. Even/odd half family-mean differences at most 0.09385 pp; per-graph half difference RMS ranges approximately 0.328–0.665 pp. Same graph/bank samples, descriptive only; no sample-size reduction or new inference authorized. Main campaign remains blocked.
@@ -32,21 +32,21 @@ P1 is complete ([results](../results/dev02_p1_20261129/RESULTS.md), commit `f3c3
 
 | When | Work |
 |---|---|
-| 30 Nov–5 Dec | CA2/data request; P1 complete; prepare freeze specifications and write methods and existing results |
-| 5 Dec | Initial access checkpoint, review permission/fields and follow up |
-| 15 Dec | Hard fallback decision if suitable group data remain unavailable; consider Yang's published curves/data only if compatible and sufficient, otherwise clearly limited physically motivated sensitivity study; obtain student approval |
+| 30 Nov–5 Dec | P1 complete; verify Route C source evidence and prepare freeze specifications; write methods and existing results |
+| 5 Dec | Review public-data availability, model assumptions and optional within-die inquiry |
+| 15 Dec | Hard model decision: prefer compatible public paired data if obtained, otherwise approve explicitly literature-informed synthetic population or narrower sensitivity study |
 | Dec–Jan | Validate physical model; freeze executable protocol, statistical registry, resource cap and quality requirements; execute main DEV02 only after gates pass |
 | February | Combine qualified representations with matched hardware cost, including uncertainty and conditional recommendations |
 | March | Targeted validation and closeout, no open-ended research expansion |
 | April–May | Complete thesis and final presentation |
 
-Dates are planning targets, not automatic authorizations. Data availability is unresolved. Supervisor email has not been confirmed sent.
+Dates are planning targets, not automatic authorizations. Public pooled marginal statistics verified; paired records and within-die decomposition unconfirmed. Student prefers public-data route before contacting the group; no supervisor data request confirmed sent. See [public-data audit](FYP_DEV02_PUBLIC_DATA_AUDIT_20261130.md).
 
 ## DEV02 non-negotiables
 
 - Proposed roster FP4/5/6, INT4/5/6, FP64. Symmetric one-copy nominal J; source-only global scale; original weighted Max-Cut, original output policy primary, 50k sequential random-site updates, frozen B_g (best-observed feasible reference, not optimum).
-- Proposed two empirical banks per graph, 32 paired seeds per bank; protect independent bank coverage. Actual number and registry pending throughput and physical data. 258048 condition-trajectories is a ceiling including potentially reusable ideal runs, NOT an approved execution count.
-- Use physically supported joint gain/offset parameters and response conventions. Do not invent empirical distributions. Calibration residual regime only if supported; intermediate stress clearly labelled.
+- Proposed two independently sampled device banks per graph, 32 paired seeds per bank; protect independent bank coverage. Actual number and registry pending throughput and physical data. 258048 condition-trajectories is a ceiling including potentially reusable ideal runs, NOT an approved execution count.
+- Use physically supported response scales and explicitly declared dependence/marginal assumptions. Lei pooled statistics do not identify a joint empirical or within-die population. Derive g and delta from paired synthetic slope/center draws if Route C proxy adopted; distinguish hypothetical center trim from measured residual calibration. Proposed offset-scale and correlation sensitivities are not frozen; keep within workload cap and predeclare limited secondary contrasts.
 - Primary interaction contrast and multiplicity registry pending freeze. Relative tolerance +0.5 pp with +0.25/+1 sensitivity; absolute criterion justified before measured outcomes or QG01 threshold sensitivity. Graph-cluster inference, no individual/yield guarantee.
 - Shared serial datapath P=1, matched Nangate45 HW01 area; analytical memory area/bit and host/access cost separately. Historical Sky130 HD is not comparable. No physical chip-area or energy signoff claim.
 
@@ -68,6 +68,7 @@ Technical draft: [DEV02 protocol](FYP_DEV02_DEVICE_PRECISION_DRAFT_20261129.md).
 | DEV02-P1 | [Results](../results/dev02_p1_20261129/RESULTS.md) | 19 archived engineering replays pass, offline split-half and preliminary resource estimates complete |
 | DEV01 | [Checkpoint](FYP_WORKBENCH_CHECKPOINT_20261129.md#dev01--closed--no-go) | PDK parameter-source route permanently closed; inconclusive stochasticity, NDA raw data local |
 | Early E0, M1, M3–M6, EX1 | [Archived original README](https://github.com/Makise-okabe/MRAM_P-bit/blob/archive/pre-consolidation-20261129/README.md) | Historical calibration, pilots and supporting results, no active direction |
+| Route C | [Public-data audit](FYP_DEV02_PUBLIC_DATA_AUDIT_20261130.md) | Lei pooled statistics verified; Yang supplements and journal PDF verification pending; model not frozen |
 | Literature | [DEV02 draft](FYP_DEV02_DEVICE_PRECISION_DRAFT_20261129.md#targeted-novelty-audit-29-november) | Targeted novelty boundary strengthened, supplement and full exhaustive coverage not established |
 
 ## Later / closed — not on critical path
