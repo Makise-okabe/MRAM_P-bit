@@ -23,16 +23,16 @@ No presumed FP superiority, masking, amplification or shifted precision threshol
 | Stream | Next action | Exit gate |
 |---|---|---|
 | DEV02 physical input | Student sends CA2 follow-up/data request to Prof Fong; confirm access and permission | Compatible per-device responses/parameters, provenance and model validation, or defensible fallback |
-| DEV02 implementation and protocol | DEV02-P1 bounded N=100 replay, throughput/storage benchmark and split-half seed stability diagnostic; finalize analysis registry | Reproducible parity, feasible resource estimate, exact pre-outcome freeze |
+| DEV02 implementation and protocol | P0/P1 complete; prepare final statistical registry, empirical-bank assignment and runner/storage specification | Exact pre-outcome freeze after physical input validation |
 | Thesis writing | Draft methods and ideal-results chapters from archived evidence, including negative results | Accurate claims, clear provenance and figures |
 
-P1 is an engineering verification step, not a new scientific campaign. Select existing graph/seed keys deterministically before replay. Check against archived ideal and offset records where available, benchmark the actual executable at 50,000 updates, document logging/storage footprint and a split-half diagnostic on existing seed records. Split-half results are descriptive and cannot justify post-outcome changes to registered sample sizes. Freeze the bounded P1 test specification before execution. Main campaign remains blocked.
+P1 is complete ([results](../results/dev02_p1_20261129/RESULTS.md), commit `f3c3dde`): 19/19 full-output N=100 archived replays, 144 archived graph pairs checked, 16/16 split-half full means matched within 1e-8 pp. Four-regime ceiling implies 211968 remaining trajectories if 46080 ideal records are reusable, estimated 8.92 CPU hours and 161.76 MiB standalone gzip output. Estimates are preliminary: only graph 000 and replicate 0 per family, no FP4/INT4 or measured joint-response timing, excluding setup/queue/analysis/orchestration. Even/odd half family-mean differences at most 0.09385 pp; per-graph half difference RMS ranges approximately 0.328–0.665 pp. Same graph/bank samples, descriptive only; no sample-size reduction or new inference authorized. Main campaign remains blocked.
 
 ## Schedule and decision gates
 
 | When | Work |
 |---|---|
-| 30 Nov–5 Dec | CA2/data request; bounded P1; write methods and existing results |
+| 30 Nov–5 Dec | CA2/data request; P1 complete; prepare freeze specifications and write methods and existing results |
 | 5 Dec | Initial access checkpoint, review permission/fields and follow up |
 | 15 Dec | Hard fallback decision if suitable group data remain unavailable; consider Yang's published curves/data only if compatible and sufficient, otherwise clearly limited physically motivated sensitivity study; obtain student approval |
 | Dec–Jan | Validate physical model; freeze executable protocol, statistical registry, resource cap and quality requirements; execute main DEV02 only after gates pass |
@@ -65,6 +65,7 @@ Technical draft: [DEV02 protocol](FYP_DEV02_DEVICE_PRECISION_DRAFT_20261129.md).
 | PRED01 | [Results](../results/pred01_20261129/RESULTS.md) | Held-out FP64 device-sensitivity predictor failed improvement screen; closed |
 | BFP01 | [Audit](FYP_BFP01_ARCHITECTURE_AUDIT_20261129.md) | Global, tiled and per-row scaling considered; no additional arm |
 | DEV02-P0 | [Results](../results/dev02_p0_20261129/RESULTS.md) | 1344 codebook checks, 112 tiny-fixture calls, all parity/rejection checks pass |
+| DEV02-P1 | [Results](../results/dev02_p1_20261129/RESULTS.md) | 19 archived engineering replays pass, offline split-half and preliminary resource estimates complete |
 | DEV01 | [Checkpoint](FYP_WORKBENCH_CHECKPOINT_20261129.md#dev01--closed--no-go) | PDK parameter-source route permanently closed; inconclusive stochasticity, NDA raw data local |
 | Early E0, M1, M3–M6, EX1 | [Archived original README](https://github.com/Makise-okabe/MRAM_P-bit/blob/archive/pre-consolidation-20261129/README.md) | Historical calibration, pilots and supporting results, no active direction |
 | Literature | [DEV02 draft](FYP_DEV02_DEVICE_PRECISION_DRAFT_20261129.md#targeted-novelty-audit-29-november) | Targeted novelty boundary strengthened, supplement and full exhaustive coverage not established |
