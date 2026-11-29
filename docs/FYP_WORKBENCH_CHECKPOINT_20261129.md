@@ -77,6 +77,10 @@ PRED01 is closed at this bounded screen. Do not launch further predictor searche
 
 [Updated draft](FYP_DEV02_DEVICE_PRECISION_DRAFT_20261129.md), corrected in commit `ad89213b0052b249dc2ee7125b759d01b6649835`. Main contribution remains the controlled digital encoding × physical sampler-response interaction and conditional hardware selection. Predictive modelling is optional. Hizzani's main paper overlaps broadly in precision/optimization tradeoffs and includes asymmetric perturbed couplings; asymmetry alone is not a novelty claim. Supplement remains unaudited. Onizawa and Hanyu's full author-posted text was inspected (arXiv:2601.14476v1, published journal DOI 10.1038/s41598-025-90520-3); their MTJ variability model and Max-Cut tests use unit-magnitude couplings, not a low-order FP/INT weighted encoding factorial. Do not claim exhaustive novelty. Before freeze: confirm physical input and permission, check response model and candidate parity, benchmark actual throughput/storage, protect independent device-bank coverage, finalize multiplicity and executable registry. The proposed 258048 condition-trajectories is a ceiling including reusable ideal runs, not authorization. No new simulations or EDA work in this amendment.
 
+## BFP01 — bounded architectural audit COMPLETE
+
+[Source and analytical audit](FYP_BFP01_ARCHITECTURE_AUDIT_20261129.md), commit `bbc2c01aaa76a475e385305654bfa3408f2bb8a8`. Existing global BFP6 has same signed integer alphabet and scalar quantizer as INT6 at common power-of-two scale, but different scale search and metadata. It saves only 24 global metadata bits (29708 vs 29732 dense triangular bits). No separate BFP6 HW01 implementation or quality qualification claimed. Older tiled BFP helper is distinct: 4x4 tile-pair scales would add 2600 coupling metadata bits at N=100 and require scale-aware partial sums/alignment. This is illustrative, not implemented. Retain historical BFP evidence and keep DEV02 candidate roster unchanged; no BFP6 arm or new EDA/solver work authorized. Not evidence that BFP is inferior.
+
 ## Resume
 
 - Python: existing `pbit` shortcut on login node; no Genus needed.
