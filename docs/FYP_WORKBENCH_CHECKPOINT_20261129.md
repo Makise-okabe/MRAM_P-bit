@@ -40,9 +40,22 @@ At +0.5 pp relative tolerance, dense triangular storage and illustrative 0.5 squ
 
 Offset-stage unregistered contrasts remain unknown, not failed. Within-format top-16 host overhead is accounted for separately, not included in an area estimate; cross-policy winners cannot be inferred. Break-even FP5 vs INT6 effective bit-area proxy: 0.006465 dense triangular, 0.003232 duplicated, 0.08 torus CSR/bitmap. All values are sensitivity assumptions; physical memory, addressing, routing, controller and gain/offset circuitry unimplemented. Relative family-average tolerance is not an absolute quality gate or individual-instance guarantee. No final device-aware choice certified. No new runs until review of the next study step.
 
+## QG01 — common-reference quality audit COMPLETE
+
+[Archived results](../results/qg01_20261129/RESULTS.md), commit `8f4e5e9c698398c78aee9854c7f55b074750e271`. Student terminal output confirms 16/16 registered contrast mean parity checks, 3312 graph-policy-format rows, six output files verified by SHA256, and successful push. The archived report was retrieved directly. Reused 64512 ideal and 41472 assumed-offset trajectories; no new simulations.
+
+For original output, mean reference shortfalls (percentage points of fixed best-observed feasible B_g):
+
+| Family | Ideal FP64 | Assumed-offset FP64 | Ideal FP5 | Assumed-offset FP5 |
+|---|---:|---:|---:|---:|
+| Ring | 4.7525 | 4.7752 | 5.0650 | 5.0689 |
+| Torus | 2.9020 | 3.3108 | 2.9969 | 3.4771 |
+
+The descriptive FP64 device change is +0.0226 pp ring versus +0.4088 pp torus (from unrounded results as reported). FP5's matched FP64 quantization penalty is 0.2938 pp ring and 0.1663 pp torus under assumed offset. Graph-family differences are descriptive, not a causal topology or measured-device conclusion. Both policies reuse the same trajectories. P90 refers to per-graph means, not individual runs or manufacturing yield. No absolute threshold has been frozen; the existing sweep must not be used to retrospectively certify a chosen threshold. Define a prospective engineering requirement before measured-device outcomes are inspected, or explicitly report sensitivity instead of claiming a universal threshold.
+
 ## Resume
 
 - Python: existing `pbit` shortcut on login node; no Genus needed.
 - Hardware: installed `pbit-hw` shortcut (launcher fix commit `24010f0`) verified by student to start Genus 15.22 directly on bose01. Xcelium executable: `/apps/eda/cadence/XCELIUM23-09-008/tools/bin/xrun`; use `-64bit -sv -timescale 1ns/1ps -top tb` for HW01. Avoid login-host legacy library and license network failures.
-- Next work: review HW02-A assumptions, freeze an absolute quality gate before measured-device testing, and obtain measured response data. Device–precision map awaits physical parameters. Figures can be rendered from the archived CSVs without reruns. No more experiments tonight.
+- Next work: obtain measured response data and operating/calibration details; define a prospective absolute-quality criterion (or explicitly report a threshold sensitivity analysis) before measured-device outcome inspection. Device–precision map awaits physical parameters. Review HW02-A assumptions and render figures from archived CSVs without reruns. No additional solver/EDA runs authorized by the QG01 closeout.
 - No new device simulations. No repeated solver or synthesis runs without a specific justification. No report/main branch edits in this checkpoint.
