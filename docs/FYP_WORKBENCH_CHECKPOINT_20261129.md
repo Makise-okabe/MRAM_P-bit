@@ -53,9 +53,29 @@ For original output, mean reference shortfalls (percentage points of fixed best-
 
 The descriptive FP64 device change is +0.0226 pp ring versus +0.4088 pp torus (from unrounded results as reported). FP5's matched FP64 quantization penalty is 0.2938 pp ring and 0.1663 pp torus under assumed offset. Graph-family differences are descriptive, not a causal topology or measured-device conclusion. Both policies reuse the same trajectories. P90 refers to per-graph means, not individual runs or manufacturing yield. No absolute threshold has been frozen; the existing sweep must not be used to retrospectively certify a chosen threshold. Define a prospective engineering requirement before measured-device outcomes are inspected, or explicitly report sensitivity instead of claiming a universal threshold.
 
+## PRED01 — retrospective prediction audit COMPLETE / improvement screen NOT MET
+
+[Archived results](../results/pred01_20261129/RESULTS.md), commit `73aef51`. Student terminal output confirms 144 graph/bank source hash checks, all eight output hashes verified, and successful push. Development CV, held-out metrics and descriptive interaction CSVs retrieved directly. No new solver or EDA runs. NumPy 2.3.5 and pip installed in existing workbench venv.
+
+Fixed retrospective split: 48 development and 24 held-out graphs per family; four-fold development-only selection among family baseline and single-feature ridge models. Static probes at four actual anneal checkpoint betas; not sampled trajectory occupancy. Both graph-only and known-bank candidate tracks selected expected offset-to-logit RMS ratio. Development pooled RMSE baseline 0.405211 vs selected 0.401441 pp; held-out pooled baseline 0.378074 vs model 0.386958 pp, ring 0.179394 vs 0.189391 pp, torus 0.503684 vs 0.513424 pp. Pooled MAE also worsened. Prespecified descriptive improvement screen not met. Retain negative result and do not tune against the same holdout. This does not establish that all physics-based predictors are impossible. A predictor of precision/interaction itself was not fitted; the secondary interaction endpoints were descriptive only. Prior full-ensemble inspection limits external-validation claims.
+
+Descriptive paired graph-bank results (means, standard errors in pp):
+
+| Endpoint | Ring mean | Ring SE | Torus mean | Torus SE |
+|---|---:|---:|---:|---:|
+| FP64 device-induced shortfall change | 0.022635 | 0.022781 | 0.408849 | 0.061372 |
+| FP5 quantization-device interaction | -0.018657 | 0.025737 | 0.071344 | 0.044690 |
+| Matched FP5-minus-INT6 interaction | -0.055460 | 0.027533 | 0.055891 | 0.046285 |
+
+The matched FP5/INT6 pair is now descriptive in both families; torus INT6 was not registered. No confirmatory interaction, causal topology or physical-device conclusion. One bank per graph confounds instance and bank variance. Same-pair comparison removes format-pair difference only.
+
+Replication sensitivity archived with PRED01: primary architecture P=1 serial shared datapath, one-copy triangular memory. FP5-minus-INT6 proxy = 32P - 4950a, where a is assumed effective area/bit, no technology-matched macro or replication routing/control included. No new architecture implementation.
+
+PRED01 is closed at this bounded screen. Do not launch further predictor searches or arbitrary synthetic distributions solely to rescue the result. DEV02 physical parameter availability, prospective device × precision protocol and targeted novelty audit are priorities. Any subsequent predictor study requires a separate justification and fresh validation, not repeated use of this held-out set.
+
 ## Resume
 
 - Python: existing `pbit` shortcut on login node; no Genus needed.
 - Hardware: installed `pbit-hw` shortcut (launcher fix commit `24010f0`) verified by student to start Genus 15.22 directly on bose01. Xcelium executable: `/apps/eda/cadence/XCELIUM23-09-008/tools/bin/xrun`; use `-64bit -sv -timescale 1ns/1ps -top tb` for HW01. Avoid login-host legacy library and license network failures.
-- Next work: obtain measured response data and operating/calibration details; define a prospective absolute-quality criterion (or explicitly report a threshold sensitivity analysis) before measured-device outcome inspection. Device–precision map awaits physical parameters. Review HW02-A assumptions and render figures from archived CSVs without reruns. No additional solver/EDA runs authorized by the QG01 closeout.
+- Next work: obtain measured response data and operating/calibration details; freeze the prospective device × precision protocol and absolute-quality criterion (or report threshold sensitivity) before measured-device outcome inspection. Complete targeted novelty audit. PRED01 closed with negative predictive result. Review HW02-A assumptions and render figures from archived CSVs without reruns. No additional solver/EDA runs authorized by this closeout.
 - No new device simulations. No repeated solver or synthesis runs without a specific justification. No report/main branch edits in this checkpoint.
