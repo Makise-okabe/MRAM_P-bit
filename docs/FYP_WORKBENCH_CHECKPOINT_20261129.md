@@ -1,5 +1,7 @@
 # Post-CA2 workbench checkpoint — 29 November 2026 (SGT)
 
+**Evidence record. For current actions and deadlines, read [FYP_CURRENT_PLAN.md](FYP_CURRENT_PLAN.md) first.** Historical findings and frozen evidence are retained here; the current roadmap controls operational priority.
+
 Student-authorized continuation of the 20 November study. Formal thesis title (verified against main.tex): **Bits Worth Storing: Low-Order Floating-Point versus Integer Coupling Matrices for Nonideal STT-MRAM p-Bit Ising Machines**. Retain until a deliberate post-DEV02 title decision. Question: Does physical p-bit device quality change how many coupling bits are worth storing, and how should this guide hardware implementation? Historical completed evidence and the original protocol remain unchanged; this checkpoint supersedes their old stop notices only for the work explicitly described here.
 
 ## DEV01 — CLOSED / NO-GO
@@ -89,5 +91,5 @@ Candidate joint-response kernel `experiments/fyp_dev02_solver.py` (75c00fc) and 
 
 - Python: existing `pbit` shortcut on login node; no Genus needed.
 - Hardware: installed `pbit-hw` shortcut (launcher fix commit `24010f0`) verified by student to start Genus 15.22 directly on bose01. Xcelium executable: `/apps/eda/cadence/XCELIUM23-09-008/tools/bin/xrun`; use `-64bit -sv -timescale 1ns/1ps -top tb` for HW01. Avoid login-host legacy library and license network failures.
-- Next work: obtain measured response data and operating/calibration details; freeze the prospective device × precision protocol and absolute-quality criterion (or report threshold sensitivity) before measured-device outcome inspection. Complete targeted novelty audit. PRED01 closed with negative predictive result. Review HW02-A assumptions and render figures from archived CSVs without reruns. No additional solver/EDA runs authorized by this closeout.
+- Next work: follow [FYP_CURRENT_PLAN.md](FYP_CURRENT_PLAN.md): measured-data request, bounded DEV02-P1 archived N=100 parity/throughput/storage and existing-seed split-half diagnostic, and thesis writing. Freeze P1 specification before replay. Main scientific campaign remains blocked until physical input and executable/statistical gates pass. No new PDK/EDA campaign.
 - No new device simulations. No repeated solver or synthesis runs without a specific justification. No report/main branch edits in this checkpoint.
