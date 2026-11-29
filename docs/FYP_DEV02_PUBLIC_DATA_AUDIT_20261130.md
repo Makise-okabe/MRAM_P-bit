@@ -1,0 +1,25 @@
+# DEV02 Route C — public STT-MTJ device evidence audit (30 November 2026)
+
+Status: promising public-data route; no empirical joint bank accepted, no protocol freeze, no new solver/EDA. Student prefers to investigate public sources before requesting unpublished laboratory data.
+
+## C1 — Lei et al., wafer-level high-barrier STT-MRAM
+
+Kun Lei, Xiangyu Liu, Xinrui Wang, Song Chen, Wenhao Cai, Kaiyou Wang, "Evaluating the inference performance of a denoising thermodynamic model under wafer-level variation in STT-MRAM probabilistic bits," DOI https://doi.org/10.7498/aps.76.20261217; public PDF preview https://wulixb.iphy.ac.cn/article/pdf/preview/10.7498/aps.76.20261217. Full extracted PDF text inspected 30 Nov; screenshot requests for Fig. 2 pages returned HTTP 403; publisher HTML also blocked. Do not claim graphical digitization or downloaded raw data.
+
+Section 2.1, Fig. 2, Eq. (2): 628 valid switching-probability fits across 74 dies on 12-inch MPW, single-bit high-barrier STT-MTJ; fit selection R^2 > 0.99, transition region identifiable. Slope alpha (paper calls beta) mean 0.04103 /mV, sample SD 0.00277 /mV (CV 6.76%); midpoint mean 685.57 mV, SD 34.49 mV. Fig. 2c/d separate histograms; 2f five devices selected by midpoint quantiles. No paired per-device numeric file or joint correlation verified. Section 4.1: room temperature, 1000 reset/probabilistic-write/read cycles per voltage; probability obtained from counts of desired state over valid cycles. 10 ns explicitly used for pulsed I-V and write-energy estimate; confirm exact probability-sweep pulse duration/voltage conditions before transferring. Not GF22FDX-specific.
+
+Section 2.2 Eqs. (6–10) uses the same reference slope/center mapping as DEV02. Study assumes ideal per-device threshold centering and models slope variation using Gaussian draws with nonpositive samples redrawn; DTM/MNIST inference, not FP/INT weighted Max-Cut. This supports methodology but does not establish measured post-calibration residuals. Their gain-only model is a strong directly grounded alternative; joint native model must explicitly assume dependence and marginal form.
+
+For nominal voltage mapping V=mu0+x/alpha0, x=2*beta_anneal*Hq, g=alpha_i/alpha0 and delta=alpha_i*(mu0-mu_i). Relative slope SD ~0.0675; first-order midpoint-induced logit SD alpha0*s_mu ~1.415. The latter is an approximation, not measured delta SD; product and correlation matter. With hypothetical perfect center calibration delta=0 while slope mismatch remains; not measured residual. Do not independently sample g and delta: sample slope and midpoint with declared dependence assumption and derive both. Check voltage domain/clipping; no claim that full anneal logit range physically supported. Marginal means/SDs cannot identify joint empirical distributions, die correlation, or manufacturing yield.
+
+## C2/C3 — Yang public histograms and independent reconstruction precedent
+
+250 MTJs: https://doi.org/10.1038/s41467-026-72020-8 (PMC13276125), supplement Fig. S3. Main article reports reset/perturb sampling and nominal response, data in article/supplement; no raw per-device data verified. Supplement link https://pmc.ncbi.nlm.nih.gov/articles/instance/13276125/bin/41467_2026_72020_MOESM1_ESM.pdf returned download interstitial; direct CDN retrieval blocked.
+
+144 MTJs: https://doi.org/10.1038/s41467-026-71128-1 (PMC13199408), supplement Fig. S1. Indexed main paper confirms calibrated and uncalibrated curves and data availability within article/supplement. PMC retrieval challenged and direct supplement retrieval blocked.
+
+Independent precedent: "Device Stochasticity Directly Implements Bayesian Sampling in Spiking Neurons", https://doi.org/10.1002/advs.78508, PMC13731086, section 4.12.1 and Fig. 5A indexed full-text passages. Authors digitized separate center and slope histogram bin counts from the two Yang supplements, populated bins with subinterval midpoints and randomly paired margins independently. Explicitly proxy records, not measured pairs. Their voltage-relative normalization differs from our affine logit mapping, so do not import their normalized offsets/slope GSDs directly. This establishes methodological precedent for literature-informed marginal reconstruction. Direct primary supplementary figures still needed for our own reproduction.
+
+## Decision proposal
+
+Prioritize Lei full-paper numerical margins and ideal centering gain-only condition as C1; seek primary Yang supplement S3/S1 for independent source robustness and more detailed margins (not pooled incompatible protocols). If no paired raw data available, label all sampled banks literature-informed synthetic/proxy populations. Use nominal global mapping and perfect-center counterfactual only with explicit labels; predeclare dependence sensitivity if joint model retained, and freeze regimes/contrast/multiplicity before outcomes. No automatic D1 measured residual, no claim of 628-device empirical resampling. Keep existing deadline and experimental freeze gates until student deliberately adopts Route C. No thesis source changes or scientific experiments in this audit.
