@@ -1,12 +1,12 @@
 # Post-CA2 workbench checkpoint — 29 November 2026 (SGT)
 
-Student-authorized continuation of the 20 November study. Current working title: **Bits Worth Storing: Device-Aware Coupling Precision in STT-MTJ Probabilistic Ising Machines**. Question: Does physical p-bit device quality change how many coupling bits are worth storing, and how should this guide hardware implementation? Historical completed evidence and the original protocol remain unchanged; this checkpoint supersedes their old stop notices only for the work explicitly described here.
+Student-authorized continuation of the 20 November study. Formal thesis title (verified against main.tex): **Bits Worth Storing: Low-Order Floating-Point versus Integer Coupling Matrices for Nonideal STT-MRAM p-Bit Ising Machines**. Retain until a deliberate post-DEV02 title decision. Question: Does physical p-bit device quality change how many coupling bits are worth storing, and how should this guide hardware implementation? Historical completed evidence and the original protocol remain unchanged; this checkpoint supersedes their old stop notices only for the work explicitly described here.
 
 ## DEV01 — CLOSED / NO-GO
 
 Three historical nominal reproductions succeeded. The subsequent 12-case bounded feasibility experiment (four noise-free controls and eight noise-enabled trials including repeated seeds) completed. Every case remained AP. Noise-free controls did not reproduce nominal switching at the previously observed transition; thus intrinsic stochastic switching was **not tested conclusively**, not shown absent. Statistical mismatch variables exist in the wrapper, but switching-relevant mismatch is unconfirmed; the executed feasibility experiment contained no MC runs. No additional Spectre runs, device characterization or debugging are authorized. This is a rejection of the PDK parameter-source route within the feasibility budget, not a claim of deterministic MTJ physics. Raw PDK materials remain local under NDA. Evidence basis: student-reported terminal results, not independently audited raw logs.
 
-Preferred alternative: group measured per-device STT-MTJ response data (reported 480 devices and three operating voltages), subject to access, operating-protocol compatibility and publication permission. Request joint sensitivity/offset distributions, residuals and conditions. Evaluate published curves with student approval if access remains unavailable at the 5 December fallback gate. No claim that data has been received or permission granted.
+Preferred alternative: group measured per-device STT-MTJ response data (reported 480 devices and three operating voltages), subject to access, operating-protocol compatibility and publication permission. Request joint sensitivity/offset distributions, residuals and conditions. 5 December 2026 is the initial access checkpoint; 15 December 2026 is the hard fallback decision. If suitable data remain unavailable at the hard decision, seek student approval for a documented published-data alternative or explicitly limited physically motivated sensitivity study. Do not invent joint device distributions or reopen DEV01. No claim that data has been received or permission granted.
 
 ## HW01 — mapped logic and RTL test suite complete
 
@@ -24,7 +24,7 @@ Local evidence directory relative to workbench: `results/hw01_20261128T172900Z`;
 
 Archived timing reports were inspected directly: FP5 and INT6 each report 7.229 ns data path and +2.730 ns setup slack; INT5 reports 7.021 ns and +2.938 ns. All three reported setup checks meet the common 10 ns constraint. These are pre-layout, typical-corner, wireload-based results for the reported path, not full timing sign-off.
 
-The historical archive STATUS.txt is a snapshot taken before RTL simulation; this checkpoint supersedes its pending labels.
+The historical archive STATUS.txt is a snapshot taken before RTL simulation; this checkpoint supersedes its pending labels. Historical FP6/INT6/BFP6 Sky130 HD area results must not be combined numerically with current Nangate45 HW01 results; memory remains an analytical sensitivity, not a characterized macro.
 
 ## HW02-A — offline conditional cost integration COMPLETE
 
@@ -72,6 +72,10 @@ The matched FP5/INT6 pair is now descriptive in both families; torus INT6 was no
 Replication sensitivity archived with PRED01: primary architecture P=1 serial shared datapath, one-copy triangular memory. FP5-minus-INT6 proxy = 32P - 4950a, where a is assumed effective area/bit, no technology-matched macro or replication routing/control included. No new architecture implementation.
 
 PRED01 is closed at this bounded screen. Do not launch further predictor searches or arbitrary synthetic distributions solely to rescue the result. DEV02 physical parameter availability, prospective device × precision protocol and targeted novelty audit are priorities. Any subsequent predictor study requires a separate justification and fresh validation, not repeated use of this held-out set.
+
+## DEV02 prospective protocol — direction retained, execution blocked
+
+[Updated draft](FYP_DEV02_DEVICE_PRECISION_DRAFT_20261129.md), corrected in commit `ad89213b0052b249dc2ee7125b759d01b6649835`. Main contribution remains the controlled digital encoding × physical sampler-response interaction and conditional hardware selection. Predictive modelling is optional. Hizzani's main paper overlaps broadly in precision/optimization tradeoffs and includes asymmetric perturbed couplings; asymmetry alone is not a novelty claim. Supplement remains unaudited. Onizawa and Hanyu's full author-posted text was inspected (arXiv:2601.14476v1, published journal DOI 10.1038/s41598-025-90520-3); their MTJ variability model and Max-Cut tests use unit-magnitude couplings, not a low-order FP/INT weighted encoding factorial. Do not claim exhaustive novelty. Before freeze: confirm physical input and permission, check response model and candidate parity, benchmark actual throughput/storage, protect independent device-bank coverage, finalize multiplicity and executable registry. The proposed 258048 condition-trajectories is a ceiling including reusable ideal runs, not authorization. No new simulations or EDA work in this amendment.
 
 ## Resume
 
