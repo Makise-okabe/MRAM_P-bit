@@ -1,0 +1,33 @@
+{
+  "status": "PASS",
+  "scope": "TINY_SYNTHETIC_FIXTURES_ONLY",
+  "source_commit": "fb83bed6c513da8bbd8dbf3976e3833ffea82227",
+  "sources_sha256": {
+    "experiments/fyp_dev02_solver.py": "0b61a377ec4b4d6084801c47e66a96deeea8ab61f6b911f1b0ea0dac531d8ab2",
+    "experiments/fyp_output_device_solver.py": "4c1f33e4f6002bad9f5bb44b4d2bb245e3177e6614433c8409ef9243499f6955",
+    "experiments/fyp_ideal_solver.py": "0255aac10e9fac4eeaf0274603e9985fadc90cc772db1f9986bd71efecb4a6fc",
+    "experiments/fyp_tail_probe.py": "bbeabcc9d426d7c45bf4fda1067e85241412a74012be4f815d3a4cdb0d356ecd",
+    "experiments/fyp_first_block_20261120.py": "ffbaf666d4cb96cc6235c19e4f9e2ef267f2e2d66948302dcd6b1b17e38e9ced",
+    "experiments/m1_precision_codebooks.py": "e6c323804417830747fc6d2db1eda046dd8b48e5b70bb497c8b095754cf4cf6f",
+    "experiments/m1_coupling_formats.py": "23d751b01dca0f104b7430b450abcff57e4d10974ae6ab3567cf9acfc161784f",
+    "experiments/m1_biqmac_ideal_pilot.py": "1c58a5b97d5e481d837fcdf1c94d9ea051c03f3ba2a17148ee3760b80ac6e0dc",
+    "experiments/m1_biqmac_reference_quality_gate.py": "c6c5fcec5b1299d6d0ebfe96d7e51cecf2cbf02fe51bd5736ed264b2c03f744c",
+    "experiments/biqmac_maxcut.py": "b372b7d81e2ae406f223e1bd025373696fe3d3b4cbb9591d53b3fff917305f9d",
+    "experiments/m0_ising_math.py": "b6b74fd0d068d856be7dc720b6e6430ccde2ba174597ec39cbaff925b1f2e7bb",
+    "scripts/dev02_p0_preflight.py": "7a922db35d25a29b93290c242b1d250641b85f4caf2fb770808f8133ae3609b6"
+  },
+  "fixtures": {
+    "signed_dense": "4 6\n1 2 17\n1 3 -3\n1 4 1\n2 3 9\n2 4 -21\n3 4 6\n",
+    "signed_sparse": "5 5\n1 2 101\n2 3 -7\n3 4 1\n4 5 29\n1 5 -53\n"
+  },
+  "codebook_checks": 1344,
+  "joint_kernel_fixture_calls": 112,
+  "offset_parity_checks": 56,
+  "ideal_buffer_parity_checks": 28,
+  "ideal_logged_parity_checks": 28,
+  "invalid_input_checks": 12,
+  "scientific_campaign_runs": 0,
+  "eda_runs": 0,
+  "physical_data_used": false,
+  "protocol_frozen": false
+}
